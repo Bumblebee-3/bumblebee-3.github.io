@@ -1,0 +1,272 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#000000">
+  <meta name="description" content="YOLO is a wallpaper-driven Arch Linux and Hyprland desktop. Scroll through the desktop in action.">
+  <title>YOLO — Your Own Linux Overhaul</title>
+  <link rel="icon" type="image/png" sizes="64x64" href="./assets/favicon.png">
+  <link rel="preload" href="./assets/fredoka.woff" as="font" type="font/woff" crossorigin>
+  <link rel="preload" href="./assets/frames-1920/manifest.json?v=3" as="fetch" crossorigin>
+  <link rel="preload" href="./assets/frames-1920/000.pack?v=3" as="fetch" media="(prefers-reduced-motion: no-preference)" crossorigin>
+  <link rel="stylesheet" href="./styles.css?v=10">
+  <link rel="stylesheet" href="./guide.css?v=10">
+  <script type="module" src="./site-nav.js?v=10"></script>
+  <script type="module" src="./showcase.js?v=8"></script>
+  <script type="module" src="./guide.js?v=7"></script>
+  <script type="module" src="./theme-gallery.js?v=9"></script>
+</head>
+<body>
+  <header class="site-header" id="top">
+    <div class="shell header-inner">
+      <a class="wordmark mark-small" href="#top" aria-label="YOLO home">YOLO</a>
+      <button class="nav-toggle" id="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" hidden>Menu</button>
+      <nav class="site-nav" id="site-nav" aria-label="Main navigation">
+        <a href="#showcase">Showcase</a>
+        <a href="#installation">Installation</a>
+        <a href="#features">Features</a>
+        <a href="#wallpapers">Wallpapers</a>
+        <a href="#themes">Default themes</a>
+        <a href="#keybindings">Keybindings</a>
+        <a href="#touch-gestures">Touch gestures</a>
+        <a class="repo-link" href="https://github.com/Bumblebee-3/YOLO">GitHub</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero shell" aria-labelledby="title">
+      <div class="hero-copy">
+        <p class="eyebrow hero-platform">Arch Linux <span></span> Hyprland</p>
+        <h1 id="title"><span class="wordmark">YOLO</span><span>Your Own Linux Overhaul</span></h1>
+        <p class="intro">A wallpaper-driven Arch Linux desktop that carries one palette across Hyprland, its widgets and your apps.</p>
+      </div>
+      <div class="hero-image">
+        <img src="./assets/laptop.webp?v=3" alt="The open laptop showing the YOLO Earth-at-night greeter" width="1920" height="1200" fetchpriority="high">
+      </div>
+    </section>
+
+    <section class="showcase" id="showcase" aria-labelledby="showcase-title">
+      <div class="stage-runway">
+        <div class="stage">
+          <h2 class="visually-hidden" id="showcase-title">Desktop in motion</h2>
+          <canvas class="ambient" id="ambient" width="80" height="50" aria-hidden="true" hidden></canvas>
+          <img class="stage-media" id="opening" src="./assets/opening.webp?v=3" width="1920" height="1200" alt="The laptop beginning to open">
+          <canvas class="stage-media" id="frames" width="1920" height="1200" hidden role="img" aria-label="YOLO desktop showcase"></canvas>
+          <p class="stage-hint" id="instructions" hidden>Scroll through the desktop</p>
+          <div class="annotation" id="annotation"></div>
+          <div class="transport" id="transport" hidden>
+            <div class="track">
+              <div class="track-progress" id="progress" role="progressbar" aria-label="Showcase progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"></div>
+              <div id="markers" role="group" aria-label="Jump to a showcase feature"></div>
+            </div>
+          </div>
+          <div class="still-picker" id="still-picker" role="group" aria-label="Desktop stills" hidden></div>
+        </div>
+      </div>
+
+      <div class="shell feature-index" id="feature-index" hidden aria-labelledby="footage-title">
+        <h2 id="footage-title">In the footage</h2>
+        <div id="feature-list" class="feature-list"></div>
+      </div>
+    </section>
+    <div class="guide">
+      <section class="shell guide-section" id="installation" aria-labelledby="installation-title">
+        <div class="guide-grid install-grid">
+          <div class="install-summary">
+            <h2 id="installation-title">Installation</h2>
+            <p>Requires <strong>x86-64 Arch Linux</strong>, internet access, Python, and a user account with <code>sudo</code>.</p>
+            <a class="primary" href="https://github.com/Bumblebee-3/YOLO#installation">Full installation guide on GitHub</a>
+          </div>
+          <div class="install-steps">
+            <div class="command-block">
+              <div class="command-header">
+                <h3>Clone and preview</h3>
+                <button class="copy-command" type="button" data-copy="preview-commands" aria-label="Copy clone and preview commands" hidden>Copy</button>
+              </div>
+              <pre><code id="preview-commands">sudo pacman -S --needed git base-devel
+git clone https://github.com/Bumblebee-3/YOLO.git ~/YOLO
+cd ~/YOLO
+./install.sh --dry-run</code></pre>
+            </div>
+            <p>After reviewing the dry run, <code>./install.sh</code> installs core and switches your display manager to SDDM. Reboot and select <strong>YOLO (Hyprland)</strong>.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="shell guide-section" id="features" aria-labelledby="features-title">
+        <header class="guide-heading">
+          <h2 id="features-title">Features</h2>
+        </header>
+        <div class="feature-grid">
+          <article><h3>Wallpaper colors</h3><p>Change the wallpaper and a single extracted palette refreshes colors across about a dozen apps.</p></article>
+          <article><h3>AirPods support</h3><p>Battery and supported ANC controls in Control Center, configurable stem actions, and a dedicated MagicPods settings UI.</p></article>
+          <article><h3>Touch ready</h3><p>On-screen keyboard, Hyprgrass gestures, a bottom-swipe overview, and a hold-to-confirm power menu.</p></article>
+          <article><h3>Tahoe-style login</h3><p>Custom SDDM greeter with animated wallpaper, battery status, a session picker, and a virtual keyboard.</p></article>
+          <article><h3>Screen recorder</h3><p>Record a region with mic or system audio, pause and resume, and export a GIF in one click. A REC overlay shows when you’re recording.</p></article>
+          <article><h3>Keybinding editor</h3><p>Remap shortcuts from a GUI. Custom bindings live outside the repo and persist across updates.</p></article>
+          <article><h3>Safe installer</h3><p>Preview changes with dry-run or staging, back up replaced files, and restore configurations when needed.</p></article>
+          <article><h3>Live widgets</h3><p>A Quickshell clock, System Core stats, Now Playing, and a Cava visualizer all follow the wallpaper palette.</p></article>
+          <article><h3>Update notifier</h3><p>Checks GitHub every six hours and offers a one-click update in Kitty.</p></article>
+        </div>
+      </section>
+
+      <section class="shell guide-section" id="wallpapers" aria-labelledby="wallpapers-title">
+        <header class="guide-heading">
+          <h2 id="wallpapers-title">Wallpapers</h2>
+          <p>Press <kbd>Super</kbd> + <kbd>W</kbd> to open the picker. YOLO extracts a palette from the selected image and applies it across the desktop.</p>
+        </header>
+        <div class="guide-grid wallpaper-grid">
+          <figure class="picker-preview">
+            <img src="./assets/guide/picker.webp" width="1200" height="750" loading="lazy" decoding="async" alt="YOLO wallpaper picker showing the desktop wallpaper collection">
+            <figcaption>Wallpaper picker</figcaption>
+          </figure>
+          <div class="wallpaper-settings">
+            <h3>Bring your own collection</h3>
+            <dl class="wallpaper-paths">
+              <div><dt>Static images</dt><dd><code>~/.config/yolo/wallpapers/oledwall</code></dd></div>
+              <div><dt>Animated GIFs</dt><dd><code>~/.config/yolo/wallpapers/animwall</code></dd></div>
+            </dl>
+            <p>Copy your files into the matching folder and keep any adjacent <code>.dynsky</code> directories with their wallpapers.</p>
+            <p>The palette re-themes Waybar, Rofi, SwayNC, Kitty, btop, Fastfetch, GTK 3/4, Qt 5/6, KDE, Hyprland borders, Hyprlock, SDDM, and Firefox with <a href="https://github.com/Frewacom/pywalfox">pywalfox</a>.</p>
+          </div>
+        </div>
+
+        <div class="guide-grid wallpaper-controls">
+          <div>
+            <h3>Light and dark theme modes</h3>
+            <p>YOLO defaults to dark mode. Use these commands or toggle the mode from Control Center.</p>
+            <div class="command-block">
+              <div class="command-header">
+                <h4>Theme commands</h4>
+              </div>
+              <pre><code>~/.local/bin/yolo-theme light
+~/.local/bin/yolo-theme dark
+~/.local/bin/yolo-theme toggle
+~/.local/bin/yolo-theme status</code></pre>
+            </div>
+          </div>
+          <div>
+            <h3>Palette from a single image</h3>
+            <p>This example comes from Outer Space. The palette changes with each wallpaper.</p>
+            <ul class="swatches">
+              <li><span style="--swatch: #86b0eb"></span><code>accent</code><small>#86B0EB</small></li>
+              <li><span style="--swatch: #4e87d9"></span><code>accent2</code><small>#4E87D9</small></li>
+              <li><span style="--swatch: #d9bfa8"></span><code>highlight</code><small>#D9BFA8</small></li>
+              <li><span style="--swatch: #7fbdfb"></span><code>warn</code><small>#7FBDFB</small></li>
+              <li><span style="--swatch: #f2f4f6"></span><code>fg</code><small>#F2F4F6</small></li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <section class="shell guide-section" id="themes" aria-labelledby="themes-title">
+        <header class="guide-heading">
+          <h2 id="themes-title">Default themes</h2>
+          <p>Select a theme to view its screenshots. Any wallpaper, including animated ones, works with either theme mode.</p>
+        </header>
+        <div class="theme-grid">
+          <figure><button class="theme-open" type="button" data-theme="outer-space" aria-label="View Outer Space theme gallery" aria-haspopup="dialog"><img src="./assets/guide/outer-space.webp" width="1200" height="750" loading="lazy" decoding="async" alt="The YOLO desktop above Earth at night"></button><figcaption><span>Outer Space</span><span>Dark</span></figcaption></figure>
+          <figure><button class="theme-open" type="button" data-theme="northern-lights" aria-label="View Northern Lights theme gallery" aria-haspopup="dialog"><img src="./assets/guide/northern-lights.webp" width="1200" height="750" loading="lazy" decoding="async" alt="The YOLO desktop with a blue-lit rocky canyon"></button><figcaption><span>Northern Lights</span><span>Dark</span></figcaption></figure>
+          <figure><button class="theme-open" type="button" data-theme="molten-lava" aria-label="View Molten Lava theme gallery" aria-haspopup="dialog"><img src="./assets/guide/molten-lava.webp" width="1200" height="750" loading="lazy" decoding="async" alt="The YOLO desktop with lava and ocean spray"></button><figcaption><span>Molten Lava</span><span>Light</span></figcaption></figure>
+          <figure><button class="theme-open" type="button" data-theme="smoke-silhouette" aria-label="View Smoke-Silhouette theme gallery" aria-haspopup="dialog"><img src="./assets/guide/smoke-silhouette.webp" width="1200" height="750" loading="lazy" decoding="async" alt="The YOLO desktop with a silhouette and smoke at sunset"></button><figcaption><span>Smoke-Silhouette</span><span>Light</span></figcaption></figure>
+          <figure><button class="theme-open" type="button" data-theme="starry-silhouette" aria-label="View Starry-Silhouette theme gallery" aria-haspopup="dialog"><img src="./assets/guide/starry-silhouette.webp" width="1200" height="750" loading="lazy" decoding="async" alt="The YOLO desktop beneath a colorful star field"></button><figcaption><span>Starry-Silhouette</span><span>Dark</span></figcaption></figure>
+          <figure><button class="theme-open" type="button" data-theme="eclipse" aria-label="View Eclipse theme gallery" aria-haspopup="dialog"><img src="./assets/guide/eclipse.webp" width="1200" height="750" loading="lazy" decoding="async" alt="The YOLO desktop with stages of an eclipse"></button><figcaption><span>Eclipse</span><span>Dark</span></figcaption></figure>
+        </div>
+      </section>
+
+      <section class="shell guide-section" id="keybindings" aria-labelledby="keybindings-title">
+        <header class="guide-heading">
+          <h2 id="keybindings-title">Keybindings</h2>
+          <p>Press <kbd>Super</kbd> + <kbd>Shift</kbd> + <kbd>K</kbd> to open the keybindings editor. It also opens automatically on first login.</p>
+        </header>
+        <div class="guide-grid shortcut-grid">
+          <table class="guide-table" aria-label="App and desktop shortcuts">
+            <thead><tr><th scope="col">Keys</th><th scope="col">Action</th></tr></thead>
+            <tbody>
+              <tr><th scope="row"><kbd>Super</kbd> + <kbd>Q</kbd></th><td>Terminal</td></tr>
+              <tr><th scope="row"><kbd>Super</kbd> + <kbd>A</kbd></th><td>App launcher</td></tr>
+              <tr><th scope="row"><kbd>Super</kbd> + <kbd>E</kbd></th><td>File manager</td></tr>
+              <tr><th scope="row"><kbd>Super</kbd> + <kbd>F</kbd></th><td>Browser</td></tr>
+              <tr><th scope="row"><kbd>Super</kbd> + <kbd>V</kbd></th><td>Clipboard history</td></tr>
+              <tr><th scope="row"><kbd>Super</kbd> + <kbd>.</kbd></th><td>Emoji picker</td></tr>
+              <tr><th scope="row"><kbd>Print</kbd></th><td>Region screenshot</td></tr>
+              <tr><th scope="row"><kbd>Ctrl</kbd> + <kbd>Shift</kbd> + <kbd>Esc</kbd></th><td>Task manager</td></tr>
+            </tbody>
+          </table>
+          <table class="guide-table" aria-label="Window and workspace shortcuts">
+            <thead><tr><th scope="col">Keys</th><th scope="col">Action</th></tr></thead>
+            <tbody>
+              <tr><th scope="row"><kbd>Super</kbd> + <kbd>W</kbd></th><td>Wallpaper picker</td></tr>
+              <tr><th scope="row"><kbd>Super</kbd> + <kbd>L</kbd></th><td>Lock screen</td></tr>
+              <tr><th scope="row"><kbd>Super</kbd> + <kbd>C</kbd></th><td>Close window</td></tr>
+              <tr><th scope="row"><kbd>Super</kbd> + <kbd>U</kbd></th><td>Toggle floating</td></tr>
+              <tr><th scope="row"><kbd>Super</kbd> + <kbd>J</kbd></th><td>Switch tiling layout</td></tr>
+              <tr><th scope="row"><kbd>Super</kbd> + <kbd>1</kbd>–<kbd>0</kbd></th><td>Workspaces</td></tr>
+              <tr><th scope="row"><kbd>Super</kbd> + <kbd>S</kbd></th><td>Special workspace</td></tr>
+              <tr><th scope="row"><kbd>Super</kbd> + <kbd>M</kbd></th><td>Exit Hyprland</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="guide-footnote">Screen recording starts unassigned. Bind <code>record</code>, <code>record-mic</code>, <code>record-system</code>, and <code>record-pause</code> in the editor.</p>
+      </section>
+
+      <section class="shell guide-section" id="touch-gestures" aria-labelledby="gestures-title">
+        <header class="guide-heading">
+          <h2 id="gestures-title">Touch gestures</h2>
+          <p>Install the <code>touch</code> tier with <code>./install.sh touch</code> to enable Hyprgrass touchscreen gestures and the on-screen keyboard.</p>
+        </header>
+        <table class="guide-table gesture-table">
+          <thead><tr><th scope="col">Touchscreen gesture</th><th scope="col">Action</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">3-finger tap</th><td>Toggle floating for the active window</td></tr>
+            <tr><th scope="row">3-finger horizontal swipe</th><td>Switch workspaces in the swipe direction</td></tr>
+            <tr><th scope="row">3-finger pinch in or out</th><td>Toggle fullscreen</td></tr>
+            <tr><th scope="row">4-finger tap</th><td>Select a screenshot region and copy it to the clipboard</td></tr>
+            <tr><th scope="row">4-finger swipe left or right</th><td>Move the active window to the next or previous workspace</td></tr>
+            <tr><th scope="row">4-finger swipe down</th><td>Close the active window</td></tr>
+            <tr><th scope="row">4-finger hold</th><td>Pause or resume screen recording</td></tr>
+            <tr><th scope="row">5-finger tap</th><td>Start or stop screen recording</td></tr>
+            <tr><th scope="row">5-finger hold</th><td>Start or stop recording with microphone audio</td></tr>
+            <tr><th scope="row">1-finger hold and drag</th><td>Move a window</td></tr>
+            <tr><th scope="row">2-finger hold and drag</th><td>Resize a window</td></tr>
+            <tr><th scope="row">Swipe up or down from the bottom edge</th><td>Open or close the workspace overview</td></tr>
+            <tr><th scope="row">Swipe down or up from the top edge</th><td>Open or close Control Center</td></tr>
+          </tbody>
+        </table>
+      </section>
+      <p id="copy-status" class="visually-hidden" role="status"></p>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="shell footer-inner">
+      <div>
+        <h2>Explore YOLO on GitHub</h2>
+        <p>Give it a spin and share what you think.</p>
+      </div>
+      <a class="primary" href="https://github.com/Bumblebee-3/YOLO">View the project</a>
+    </div>
+  </footer>
+  <dialog class="theme-viewer" id="theme-viewer" aria-labelledby="viewer-title">
+    <header class="viewer-header">
+      <h2 id="viewer-title"></h2>
+      <span class="viewer-mode" id="viewer-mode"></span>
+      <button class="viewer-button viewer-close" id="viewer-close" type="button" autofocus>Close</button>
+    </header>
+    <figure class="viewer-figure">
+      <div class="viewer-image">
+        <img id="viewer-image" alt="" hidden>
+        <p id="viewer-status" role="status"></p>
+      </div>
+      <figcaption class="viewer-controls">
+        <button class="viewer-button" id="viewer-previous" type="button">Previous</button>
+        <span id="viewer-caption" aria-live="polite"></span>
+        <button class="viewer-button" id="viewer-next" type="button">Next</button>
+      </figcaption>
+    </figure>
+    <div class="viewer-thumbnails" id="viewer-thumbnails" role="group" aria-label="Theme screenshots"></div>
+  </dialog>
+</body>
+</html>

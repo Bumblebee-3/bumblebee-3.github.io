@@ -135,12 +135,20 @@ h1, h2, h3 { font-family: var(--display); font-weight: 550; line-height: 1.08; }
 .showcase.is-scrubbing .stage-runway { height: calc(var(--stage-height) + var(--travel)); }
 .stage {
   position: relative;
+  display: grid;
+  grid-template: minmax(0, 1fr) auto / minmax(0, 1fr);
   isolation: isolate;
   height: var(--stage-height);
   overflow: clip;
   background: #000;
 }
 .is-scrubbing .stage { position: sticky; top: 0; }
+.stage-scene {
+  grid-row: 1;
+  position: relative;
+  min-height: 0;
+  overflow: clip;
+}
 .stage-media, .ambient { position: absolute; inset: 0; display: block; width: 100%; height: 100%; }
 .stage-media { object-fit: contain; }
 .ambient {
@@ -181,10 +189,8 @@ h1, h2, h3 { font-family: var(--display); font-weight: 550; line-height: 1.08; }
 .callout h3 { color: var(--cue, var(--blue)); }
 .callout p, .feature-item p { color: #e3ebf6; margin-top: .45rem; font-size: 1rem; line-height: 1.45; }
 .transport {
-  position: absolute;
-  bottom: max(1rem, env(safe-area-inset-bottom));
-  left: 50%;
-  transform: translateX(-50%);
+  grid-row: 2;
+  margin: .5rem auto max(.85rem, env(safe-area-inset-bottom));
   display: flex;
   align-items: center;
   width: min(34rem, calc(100% - 2rem));
@@ -269,15 +275,31 @@ h1, h2, h3 { font-family: var(--display); font-weight: 550; line-height: 1.08; }
   .hero-copy { padding: 2.55rem 0 0; }
   .hero h1 .wordmark { font-size: clamp(5rem, 18vw, 8rem); }
   .hero h1 span + span { margin-top: .43rem; }
-  .hero-image { margin: -.6rem -5% .35rem; }
+  .hero-image { margin: -.6rem max(-5%, calc(0px - var(--pad))) .35rem; }
   .feature-list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
-@media (max-aspect-ratio: 1/1) {
-  .annotation {
-    right: max(1rem, env(safe-area-inset-right), 3.4vw);
-    top: clamp(0px, calc(50% + 31.25vw - 2.65rem), calc(100% - 13.5rem));
-    bottom: auto;
+@media (max-width: 900px), (max-aspect-ratio: 1/1), (pointer: coarse) and (max-height: 650px) {
+  .stage {
+    grid-template-rows: minmax(0, 1fr) auto auto minmax(8rem, auto) minmax(0, 1fr);
+  }
+  .stage-scene {
+    grid-row: 2;
+    height: min(62.5vw, max(0px, calc(var(--stage-height) - 13rem)));
+  }
+  .transport, .still-picker {
+    grid-row: 3;
+    margin: .55rem auto .75rem;
+  }
+  .still-picker {
+    position: static;
+    width: calc(100% - 2rem);
+  }
+  .annotation, .is-scrubbing .annotation {
+    position: static;
+    grid-row: 4;
     width: min(23rem, calc(100% - 2rem));
+    align-self: start;
+    justify-self: center;
   }
 }
 @media (max-width: 360px) {

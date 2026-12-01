@@ -10,7 +10,7 @@
   <link rel="preload" href="./assets/fredoka.woff" as="font" type="font/woff" crossorigin>
   <link rel="preload" href="./assets/frames-1920/manifest.json?v=3" as="fetch" crossorigin>
   <link rel="preload" href="./assets/frames-1920/000.pack?v=3" as="fetch" media="(prefers-reduced-motion: no-preference)" crossorigin>
-  <link rel="stylesheet" href="./styles.css?v=10">
+  <link rel="stylesheet" href="./styles.css?v=12">
   <link rel="stylesheet" href="./guide.css?v=11">
   <script type="module" src="./site-nav.js?v=10"></script>
   <script type="module" src="./showcase.js?v=8"></script>
@@ -51,9 +51,11 @@
       <div class="stage-runway">
         <div class="stage">
           <h2 class="visually-hidden" id="showcase-title">Desktop in motion</h2>
-          <canvas class="ambient" id="ambient" width="80" height="50" aria-hidden="true" hidden></canvas>
-          <img class="stage-media" id="opening" src="./assets/opening.webp?v=3" width="1920" height="1200" alt="The laptop beginning to open">
-          <canvas class="stage-media" id="frames" width="1920" height="1200" hidden role="img" aria-label="YOLO desktop showcase"></canvas>
+          <div class="stage-scene">
+            <canvas class="ambient" id="ambient" width="80" height="50" aria-hidden="true" hidden></canvas>
+            <img class="stage-media" id="opening" src="./assets/opening.webp?v=3" width="1920" height="1200" alt="The laptop beginning to open">
+            <canvas class="stage-media" id="frames" width="1920" height="1200" hidden role="img" aria-label="YOLO desktop showcase"></canvas>
+          </div>
           <p class="stage-hint" id="instructions" hidden>Scroll through the desktop</p>
           <div class="annotation" id="annotation"></div>
           <div class="transport" id="transport" hidden>

@@ -96,7 +96,7 @@ export const features = [
     id: "on-screen-keyboard",
     chapter: "Touch gestures",
     title: "On-screen keyboard",
-    description: "Tap Super + A to open the launcher, then use the on-screen keys to open Kitty and run cpufetch.",
+    description: "Use the on-screen keyboard to control your desktop in tablet mode.",
     color: "#f0adc4",
     windows: [[68.375, 82.333]],
     preview: 78.458,

@@ -240,6 +240,12 @@ h1, h2, h3 { font-family: var(--display); font-weight: 550; line-height: 1.08; }
 @media (aspect-ratio > 1/1) {
   .is-scrubbing .annotation { bottom: max(5.25rem, calc(env(safe-area-inset-bottom) + 4.25rem)); }
 }
+@media (min-width: 901px) and (min-aspect-ratio: 1/1) {
+  .is-scrubbing .stage.has-touch-card .annotation {
+    top: max(1rem, env(safe-area-inset-top));
+    bottom: auto;
+  }
+}
 .still-picker {
   position: absolute;
   inset: max(1rem, env(safe-area-inset-top)) var(--pad) auto;
@@ -294,7 +300,7 @@ h1, h2, h3 { font-family: var(--display); font-weight: 550; line-height: 1.08; }
     position: static;
     width: calc(100% - 2rem);
   }
-  .annotation, .is-scrubbing .annotation {
+  .annotation, .is-scrubbing .annotation, .is-scrubbing .stage.has-touch-card .annotation {
     position: static;
     grid-row: 4;
     width: min(23rem, calc(100% - 2rem));

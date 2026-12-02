@@ -62,7 +62,7 @@ export const features = [
     title: "Send a window",
     description: "Swipe left or right with four fingers to send the active window to the next or previous workspace.",
     color: "#f0adc4",
-    windows: [[62.417, 63.667], [66.667, 67.5]],
+    windows: [[62.417, 63.708], [66.875, 67.5]],
     preview: 62.875,
   },
   {
@@ -71,8 +71,8 @@ export const features = [
     title: "Toggle floating",
     description: "Tap with three fingers to switch the active window between tiled and floating.",
     color: "#f0adc4",
-    windows: [[63.667, 64.58]],
-    preview: 64.04,
+    windows: [[63.708, 64.667]],
+    preview: 64.083,
   },
   {
     id: "move-window",
@@ -80,8 +80,8 @@ export const features = [
     title: "Move a window",
     description: "Hold one finger on the window, then drag it into position.",
     color: "#f0adc4",
-    windows: [[64.58, 65.708]],
-    preview: 65.125,
+    windows: [[64.667, 65.792]],
+    preview: 65.292,
   },
   {
     id: "resize-window",
@@ -89,8 +89,17 @@ export const features = [
     title: "Resize a window",
     description: "Hold two fingers on the window, then drag to resize it.",
     color: "#f0adc4",
-    windows: [[65.708, 66.667]],
-    preview: 66.21,
+    windows: [[65.792, 66.875]],
+    preview: 66.167,
+  },
+  {
+    id: "on-screen-keyboard",
+    chapter: "Touch gestures",
+    title: "On-screen keyboard",
+    description: "Tap Super + A to open the launcher, then use the on-screen keys to open Kitty and run cpufetch.",
+    color: "#f0adc4",
+    windows: [[68.375, 82.333]],
+    preview: 78.458,
   },
 ];
 

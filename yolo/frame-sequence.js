@@ -5,7 +5,7 @@ const landmarkGrace = 40;
 
 async function readAsset(name, method, options) {
   const url = new URL(name, directory);
-  url.searchParams.set("v", "4");
+  url.searchParams.set("v", "5");
   const response = await fetch(url, options);
   if (!response.ok) throw new Error(`Frame asset unavailable: ${name}`);
   return response[method]();

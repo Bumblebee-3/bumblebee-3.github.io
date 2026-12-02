@@ -1,5 +1,5 @@
-import { cameraBeats, features } from "./features.js?v=8";
-import { loadSequence } from "./frame-sequence.js?v=7";
+import { cameraBeats, features } from "./features.js?v=9";
+import { loadSequence } from "./frame-sequence.js?v=8";
 
 const section = document.querySelector("#showcase");
 const stage = section.querySelector(".stage");

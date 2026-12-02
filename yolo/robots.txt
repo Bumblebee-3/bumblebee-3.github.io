@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://yolo-desktop.pages.dev/sitemap.xml

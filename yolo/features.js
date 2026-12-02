@@ -92,15 +92,6 @@ export const features = [
     windows: [[65.708, 66.667]],
     preview: 66.21,
   },
-  {
-    id: "power-menu",
-    chapter: "Touch gestures",
-    title: "Hold to shut down",
-    description: "Press and hold Shutdown in the power menu to confirm.",
-    color: "#f0adc4",
-    windows: [[67.55, 69.583]],
-    preview: 69.21,
-  },
 ];
 
 // The opening laptop, end of the zoom, pullback, and completed tablet fold.

@@ -1,11 +1,14 @@
 const directory = new URL("./assets/frames-1920/", import.meta.url);
+const previewDirectory = new URL("./assets/frames-preview/", import.meta.url);
 
 const preloadConcurrency = 6;
 const landmarkGrace = 40;
+const previewStride = 4;
+const previewBatch = 16;
 
-async function readAsset(name, method, options) {
-  const url = new URL(name, directory);
-  url.searchParams.set("v", "5");
+async function readAsset(name, method, options, preview = false) {
+  const url = new URL(name, preview ? previewDirectory : directory);
+  url.searchParams.set("v", preview ? "1" : "5");
   const response = await fetch(url, options);
   if (!response.ok) throw new Error(`Frame asset unavailable: ${name}`);
   return response[method]();
@@ -54,8 +57,16 @@ class FrameSequence {
     this.decoded = new Map();
     this.decoding = new Set();
     this.failedFrames = new Set();
+    this.previewPacks = new Map();
+    this.previewLoading = new Set();
+    this.previewFailed = new Set();
+    this.previewFailedFrames = new Set();
+    this.previewBitmaps = new Map();
+    this.previewDecoding = false;
+    this.previewCount = Math.ceil(manifest.count / previewStride);
     this.target = -1;
     this.drawn = -1;
+    this.drawnSharp = false;
     this.direction = 1;
     this.visible = false;
     this.direct = false;
@@ -64,7 +75,7 @@ class FrameSequence {
     this.animation = 0;
   }
 
-  show(time, { jump = false, visible = true } = {}) {
+  show(time, { jump = false, visible = true, immediate = false } = {}) {
     const { count, fps } = this.manifest;
     const frame = Math.min(count - 1, Math.max(0, Math.floor(time * fps)));
     if (frame === this.target && visible === this.visible && !jump) return;
@@ -95,31 +106,50 @@ class FrameSequence {
       cancelAnimationFrame(this.animation);
       this.animation = 0;
     }
-    this.update();
+    if (visible && immediate && this.frameToPaint() !== undefined) {
+      if (this.animation) cancelAnimationFrame(this.animation);
+      this.paint(performance.now());
+    } else {
+      this.update();
+    }
   }
 
   frameToPaint() {
-    if (this.target === this.drawn) return undefined;
-    if (this.decoded.has(this.target)) return this.target;
-    if (this.direct || this.drawn < 0) return undefined;
+    if (this.target === this.drawn && this.drawnSharp) return undefined;
+    if (this.decoded.has(this.target)) {
+      return { frame: this.target, bitmap: this.decoded.get(this.target), sharp: true };
+    }
 
-    // Use a recent sharp sample while the exact scroll position decodes.
+    // Use the closest available image while the full-resolution target decodes.
     let best;
     let distance = 13;
     const direction = Math.sign(this.target - this.drawn);
-    for (const frame of this.decoded.keys()) {
-      const gap = (this.target - frame) * direction;
-      if ((frame - this.drawn) * direction > 0 && gap > 0 && gap < distance) {
-        best = frame;
-        distance = gap;
+    if (!this.direct && this.drawn >= 0) {
+      for (const [frame, bitmap] of this.decoded) {
+        const gap = (this.target - frame) * direction;
+        if ((frame - this.drawn) * direction > 0 && gap > 0 && gap < distance) {
+          best = { frame, bitmap, sharp: true };
+          distance = gap;
+        }
       }
+    }
+
+    const currentGap = this.drawn < 0 ? Infinity : Math.abs(this.drawn - this.target);
+    distance = Math.min(distance, currentGap, this.direct ? previewStride : 13);
+    for (const [sample, bitmap] of this.previewBitmaps) {
+      const frame = sample * previewStride;
+      const gap = Math.abs(frame - this.target);
+      const overshoot = this.drawn >= 0 && (frame - this.target) * direction > previewStride / 2;
+      if (gap >= distance || overshoot || frame === this.drawn) continue;
+      best = { frame, bitmap, sharp: false };
+      distance = gap;
     }
     return best;
   }
 
   queuePaint() {
     if (this.animation || !this.visible) return;
-    if (this.landmark >= 0 || this.frameToPaint() !== undefined) {
+    if (this.decoded.has(this.landmark) || this.frameToPaint() !== undefined) {
       this.animation = requestAnimationFrame(this.paint);
     }
   }
@@ -130,22 +160,20 @@ class FrameSequence {
     let next;
     if (this.landmark >= 0) {
       const advances = (this.landmark - this.drawn) * this.direction > 0;
-      if (advances && now <= this.landmarkUntil) {
-        if (!this.decoded.has(this.landmark)) {
-          this.queuePaint();
-          return;
-        }
-        next = this.landmark;
+      const bitmap = this.decoded.get(this.landmark);
+      if (advances && now <= this.landmarkUntil && bitmap) {
+        next = { frame: this.landmark, bitmap, sharp: true };
       }
       this.landmark = -1;
     }
 
     next ??= this.frameToPaint();
     if (next === undefined) return;
-    const bitmap = this.decoded.get(next);
-    this.context.drawImage(bitmap, 0, 0);
-    this.drawn = next;
-    this.onPaint(next / this.manifest.fps, next === this.target, bitmap);
+    const { frame, bitmap, sharp } = next;
+    this.context.drawImage(bitmap, 0, 0, this.canvas.width, this.canvas.height);
+    this.drawn = frame;
+    this.drawnSharp = sharp;
+    this.onPaint(frame / this.manifest.fps, sharp && frame === this.target);
     this.update();
   };
 
@@ -194,10 +222,10 @@ class FrameSequence {
       if (this.needsPack(index)) this.fetchPack(index, "auto");
     }
 
-    // Drain the complete sequence even if the visitor never scrolls.
-    for (let index = 0; index < this.packCount && this.loadingPacks.size < preloadConcurrency; index++) {
-      if (this.needsPack(index)) this.fetchPack(index, "low");
-    }
+    // Prepare the next chapter beat and the immediate playback direction.
+    const next = this.importantFrame();
+    const ahead = Math.floor(next / this.manifest.batch);
+    if (this.loadingPacks.size < preloadConcurrency && this.needsPack(ahead)) this.fetchPack(ahead, "low");
   }
 
   importantFrame() {
@@ -210,10 +238,54 @@ class FrameSequence {
     return upcoming ?? -1;
   }
 
+  previewIndex(frame = this.target) {
+    return Math.max(0, Math.min(this.previewCount - 1, Math.round(frame / previewStride)));
+  }
+
+  preparePreview() {
+    const sample = this.previewIndex();
+    const center = Math.floor(sample / previewBatch);
+    const ahead = Math.floor(this.previewIndex(this.target + this.direction * 32) / previewBatch);
+    for (const index of new Set([center, ahead])) {
+      const limit = index === center ? 3 : 2;
+      if (this.previewLoading.size >= limit || this.previewPacks.has(index) ||
+          this.previewLoading.has(index) || this.previewFailed.has(index)) continue;
+      this.previewLoading.add(index);
+      const name = String(index).padStart(3, "0") + ".pack";
+      readAsset(name, "arrayBuffer", { priority: index === center ? "high" : "low" }, true)
+        .then(unpack)
+        .then((images) => this.previewPacks.set(index, images))
+        .catch(() => this.previewFailed.add(index))
+        .finally(() => {
+          this.previewLoading.delete(index);
+          this.update();
+        });
+    }
+
+    const image = this.previewPacks.get(center)?.[sample % previewBatch];
+    if (!image || this.previewDecoding || this.previewBitmaps.has(sample) ||
+        this.decoded.has(this.target) || this.previewFailedFrames.has(sample)) return;
+    this.previewDecoding = true;
+    createImageBitmap(image)
+      .then((bitmap) => {
+        this.previewBitmaps.set(sample, bitmap);
+        if (this.previewBitmaps.size <= 4) return;
+        const oldest = this.previewBitmaps.keys().next().value;
+        this.previewBitmaps.get(oldest).close();
+        this.previewBitmaps.delete(oldest);
+      })
+      .catch(() => this.previewFailedFrames.add(sample))
+      .finally(() => {
+        this.previewDecoding = false;
+        this.update();
+      });
+  }
+
   update() {
     const { target, drawn, manifest } = this;
     this.preload();
     if (!this.visible) return;
+    this.preparePreview();
     this.queuePaint();
 
     if (target !== drawn && (this.failedFrames.has(target) ||
@@ -229,7 +301,8 @@ class FrameSequence {
       candidates.push(target + offset * this.direction, target - offset * this.direction);
     }
     for (const frame of candidates) {
-      if (this.decoding.size >= 4) break;
+      // Leave a slot for the next exact frame when the visitor changes direction.
+      if (this.decoding.size >= (frame === target ? 4 : 3)) break;
       if (frame < 0 || frame >= manifest.count || this.decoded.has(frame) || this.decoding.has(frame) || this.failedFrames.has(frame)) continue;
       const images = this.packs.get(Math.floor(frame / manifest.batch));
       if (!images) continue;

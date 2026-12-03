@@ -2,84 +2,7 @@
   --scene-edge: #242424;
 }
 
-.site-header,
-.guide,
-.footer {
-  background: #000;
-}
-
-.site-header {
-  border-color: #1b1b1b;
-}
-
-.header-inner {
-  min-height: 4rem;
-}
-
-.hero-cinema {
-  min-height: calc(100svh - 4rem);
-  display: grid;
-  grid-template: auto minmax(0, 1fr) / minmax(0, 1fr);
-  justify-items: center;
-  align-content: center;
-  text-align: center;
-  overflow: clip;
-}
-
-.hero-cinema .hero-copy {
-  padding: clamp(2rem, 5svh, 4rem) var(--pad) 0;
-}
-
-.hero-cinema .hero-platform {
-  justify-content: center;
-  color: #aeb9c8;
-}
-
-.hero-cinema h1 .wordmark {
-  margin-inline: auto;
-  font-size: clamp(5.4rem, 14vw, 12rem);
-}
-
-.hero-cinema h1 span + span {
-  font-size: clamp(1.45rem, 3vw, 2.65rem);
-}
-
-.hero-cinema .intro {
-  max-width: 33rem;
-  margin: .7rem auto 0;
-  text-wrap: pretty;
-}
-
-.hero-github {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: .55rem;
-  min-height: 2.75rem;
-  margin-top: 1.2rem;
-  padding: .5rem 1rem;
-  border: 1px solid #393939;
-  border-radius: 999px;
-  background: #141414;
-  color: #fff;
-  font-weight: 650;
-}
-
-.hero-github:hover {
-  background: #222;
-  border-color: #747474;
-}
-
-.hero-cinema .hero-image {
-  width: min(100%, 96rem, 113svh);
-  margin: clamp(-3.4rem, -5svh, -.65rem) auto clamp(-3rem, -6svh, -.6rem);
-  align-self: end;
-  mask-image: linear-gradient(to bottom, transparent 0%, #000 10% 87%, transparent 100%);
-}
-
-.hero-cinema .hero-image img {
-  width: 100%;
-}
+.guide, .footer { background: #000; }
 
 .stage-media {
   background: #000;
@@ -379,17 +302,6 @@
 }
 
 @media (max-width: 750px) {
-  .hero-cinema { min-height: auto; }
-
-  .hero-cinema .hero-copy {
-    padding-top: clamp(2.8rem, 9svh, 5rem);
-  }
-
-  .hero-cinema .hero-image {
-    margin-top: .4rem;
-    margin-bottom: 0;
-  }
-
   .scene-copy,
   .widget-stage {
     grid-template-columns: minmax(0, 1fr);
@@ -403,14 +315,6 @@
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  .hero-cinema .hero-copy > * {
-    animation: text-reveal .82s cubic-bezier(.2,.75,.25,1) both;
-  }
-
-  .hero-cinema .hero-copy h1 { animation-delay: .12s; }
-  .hero-cinema .intro { animation-delay: .22s; }
-  .hero-cinema .hero-github { animation-delay: .29s; }
-
   .highlights[data-motion="playing"] .will-reveal {
     opacity: 0;
   }

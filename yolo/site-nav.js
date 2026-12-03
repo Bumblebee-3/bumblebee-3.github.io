@@ -6,7 +6,6 @@ function setExpanded(expanded) {
   toggle.setAttribute("aria-expanded", String(expanded));
 }
 
-toggle.hidden = false;
 toggle.addEventListener("click", () => setExpanded(toggle.getAttribute("aria-expanded") !== "true"));
 navigation.addEventListener("click", (event) => {
   if (event.target.closest("a")) setExpanded(false);

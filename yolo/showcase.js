@@ -3,6 +3,7 @@ import { loadSequence } from "./frame-sequence.js?v=10";
 
 const section = document.querySelector("#showcase");
 const stage = section.querySelector(".stage");
+const frame = stage.querySelector(".stage-frame");
 const canvas = document.querySelector("#frames");
 const opening = document.querySelector("#opening");
 const transport = document.querySelector("#transport");
@@ -19,6 +20,7 @@ let scrollStops;
 let sequence;
 let activeFeature;
 let activeChapter;
+let edgeFade = 1;
 let progressValue;
 let travel = 1;
 let stageTop = 0;
@@ -182,6 +184,12 @@ function showFeatureIndex() {
 async function start() {
   try {
     sequence = await loadSequence(canvas, (seconds, exact) => {
+      // Feather the studio floor as the camera enters and leaves the wide shots.
+      const fade = Math.min(1, Math.max(0, (2.9 - seconds) / .8, (seconds - 52.5) / .65));
+      if (fade !== edgeFade) {
+        frame.style.setProperty("--edge-fade", fade);
+        edgeFade = fade;
+      }
       canvas.dataset.time = seconds.toFixed(3);
       canvas.dataset.quality = exact ? "frame" : "nearby";
       canvas.hidden = false;

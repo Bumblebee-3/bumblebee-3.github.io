@@ -8,6 +8,38 @@
   background: #000;
 }
 
+.stage-frame {
+  position: absolute;
+  inset: 0;
+}
+
+@supports (width: 1cqh) {
+  .stage-scene {
+    container-type: size;
+    display: grid;
+    place-items: center;
+  }
+
+  .stage-frame {
+    position: relative;
+    inset: auto;
+    width: min(100cqw, 160cqh);
+    height: min(100cqh, 62.5cqw);
+  }
+
+  .stage-frame::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    opacity: var(--edge-fade, 1);
+    background:
+      linear-gradient(to right, #000, rgb(0 0 0 / .35) 2%, transparent 6%),
+      linear-gradient(to left, #000, rgb(0 0 0 / .65) 2.5%, rgb(0 0 0 / .2) 7%, transparent 11%),
+      linear-gradient(to top, #000, rgb(0 0 0 / .55) 2.4%, rgb(0 0 0 / .09) 5.5%, transparent 8%);
+  }
+}
+
 .transport {
   width: min(28rem, calc(100% - 2rem));
   display: grid;
